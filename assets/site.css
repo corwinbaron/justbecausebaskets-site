@@ -3,15 +3,15 @@
 :root{
   --ink:#1E2320;--forest:#33463A;--sage:#B7C2B0;--slate:#5D7180;--ochre:#C98B2B;--stone:#D9D4CA;--paper:#F5F3EE;
   --bg:var(--paper);--text:var(--ink);--muted:#4F5B54;--line:var(--stone);--accent:var(--forest);
-  --card:#FBFAF7;--band:var(--forest);--band-text:#F5F3EE;--band-muted:#D3DBCF;
+  --card:#FBFAF7;--twine:rgba(79,91,84,.55);--lift:rgba(30,35,32,.10);--band:var(--forest);--band-text:#F5F3EE;--band-muted:#D3DBCF;
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){
-  :root{--bg:#1E2320;--text:#F5F3EE;--muted:#C9CFC6;--line:#3A4740;--accent:#B7C2B0;--card:#252B27;--band:#2A3830;--band-muted:#C9CFC6;color-scheme:dark}
+  :root{--bg:#1E2320;--text:#F5F3EE;--muted:#C9CFC6;--line:#3A4740;--accent:#B7C2B0;--card:#2A312C;--twine:rgba(201,207,198,.45);--lift:rgba(0,0,0,.35);--band:#2A3830;--band-muted:#C9CFC6;color-scheme:dark}
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',Arial,sans-serif;font-size:17px;line-height:1.55;min-height:100vh;display:flex;flex-direction:column}
+body{overflow-x:clip;margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',Arial,sans-serif;font-size:17px;line-height:1.55;min-height:100vh;display:flex;flex-direction:column}
 img{display:block;max-width:100%}
 a{color:inherit}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -21,51 +21,71 @@ a{color:inherit}
 
 /* Top bar */
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:28px;padding-bottom:12px}
-.mark{display:inline-flex;align-items:center;gap:8px;font-family:'Fraunces',Georgia,serif;font-size:28px;letter-spacing:-.5px;font-weight:400;margin:0;text-decoration:none}
+.mark{display:inline-flex;align-items:center;gap:8px;font-family:'Fraunces',Georgia,serif;font-size:28px;letter-spacing:-.02em;font-weight:400;margin:0;text-decoration:none}
 .mark svg{width:.75em;height:.75em;flex:none}
 .top-link{font-size:15px;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
 .top-link:hover{color:var(--text);border-color:var(--text)}
 
 /* Hero */
-.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:64px;align-items:center;padding-top:40px;padding-bottom:88px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center;padding-top:40px;padding-bottom:88px}
 .status{display:inline-flex;align-items:center;gap:8px;margin:0 0 24px;font-size:15px;color:var(--muted)}
 .status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
-h1{margin:0;font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp(44px,6.4vw,80px);line-height:1.02;letter-spacing:-2px;max-width:11ch}
+h1{margin:0;font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp(48px,6.2vw,88px);line-height:.98;letter-spacing:-.035em;max-width:12ch}
 .lead{margin:24px 0 0;font-size:clamp(17px,1.6vw,19px);color:var(--muted);max-width:34em}
 
-/* Signup */
-.signup{margin-top:36px;max-width:500px;border:1px solid var(--line);border-radius:14px;padding:24px;background:var(--card);display:flex;flex-direction:column;gap:12px}
-.signup-title{margin:0;font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:24px;line-height:1.2}
+/* Signup, drawn as a gift-tag coupon: the shape sits on ::before so focus rings and the shadow are not clipped */
+.coupon{position:relative;isolation:isolate;padding:28px 28px 24px 68px;filter:drop-shadow(0 1px 1px var(--lift)) drop-shadow(0 16px 24px var(--lift))}
+.coupon::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 32px 50%,transparent 7px,var(--line) 7.5px 8.5px,var(--card) 9px);clip-path:polygon(36px 0,100% 0,100% 100%,36px 100%,0 calc(100% - 36px),0 36px)}
+.coupon-twine{position:absolute;left:-56px;top:50%;width:92px;height:96px;margin-top:-48px;fill:none;stroke:var(--twine);stroke-width:1.5;stroke-linecap:round;pointer-events:none}
+.offer{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:0;font-family:'Fraunces',Georgia,serif;font-weight:400}
+.offer-num{font-size:72px;line-height:.85;letter-spacing:-.04em;font-variant-numeric:lining-nums}
+.offer-text{font-size:24px;line-height:1.15}
+.perf{border:0;border-top:1.5px dashed var(--line);margin:20px -28px 4px -68px}
+.signup{margin-top:40px;max-width:520px;display:flex;flex-direction:column;gap:12px}
 .signup-lead{margin:0;font-size:15px;color:var(--muted)}
 .signup-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
-.signup input[type=email]{flex:1 1 220px;min-height:46px;padding:0 16px;font:inherit;font-size:16px;color:var(--text);background:transparent;border:1px solid var(--muted);border-radius:8px}
+.signup input[type=email]{flex:1 1 220px;min-height:46px;padding:0 16px;font:inherit;font-size:16px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;transition:border-color .15s ease}
+.signup input[type=email]:hover{border-color:var(--muted)}
 .signup input[type=email]::placeholder{color:var(--muted);opacity:.8}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;font:inherit;font-size:16px;font-weight:500;color:#F5F3EE;background:#33463A;border:0;border-radius:8px;cursor:pointer;text-decoration:none;transition:background-color .15s ease}
 .btn:hover{background:#1E2320}
 @media (prefers-color-scheme: dark){.photo img{filter:brightness(.86) saturate(.95)}}
 @media (prefers-color-scheme: dark){.btn{background:#B7C2B0;color:#1E2320}.btn:hover{background:#F5F3EE}}
+.check{display:flex;align-items:flex-start;gap:8px;margin:4px 0 0;font-size:14px;line-height:1.45;color:var(--text);cursor:pointer}
+.check input{flex:none;width:18px;height:18px;margin:1px 0 0;accent-color:var(--accent)}
+.photo figcaption{margin-top:12px;font-size:13px;color:var(--muted)}
+.form-error{margin:0;font-size:14px;color:#9B2C2C}
+@media (prefers-color-scheme: dark){.form-error{color:#F2A7A7}}
 .consent{margin:0;font-size:13px;line-height:1.45;color:var(--muted)}
 
 /* Photo with gift tag */
-.photo{position:relative;margin:0;justify-self:end;width:100%;max-width:480px}
+.photo{position:relative;margin:0;justify-self:end;width:100%;max-width:520px}
 .photo img{width:100%;height:auto;aspect-ratio:1000/1177;object-fit:cover;border-radius:14px;border:1px solid var(--line);background:#EDEBE6}
-.tag{position:absolute;left:-36px;bottom:56px;width:180px;padding:28px 20px 20px;background:var(--paper);color:var(--ink);border:1px solid var(--stone);border-radius:12px;box-shadow:0 14px 30px -18px rgba(30,35,32,.45);transform:rotate(-5deg);transform-origin:50% 8px}
-.tag::before{content:"";position:absolute;top:12px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;border:1px solid var(--stone);background:var(--bg)}
+.tag{position:absolute;left:-36px;bottom:88px;width:180px;padding:28px 20px 20px;background:var(--paper);color:var(--ink);border:1px solid var(--stone);border-radius:12px;box-shadow:0 14px 30px -18px rgba(30,35,32,.45);transform:rotate(-5deg);transform-origin:50% 8px}
+.tag::after{content:"";position:absolute;left:50%;bottom:calc(100% - 16px);width:2px;height:300px;margin-left:-1px;background:#6B5A3E;transform-origin:50% 100%;transform:rotate(48deg)}
+.tag::before{content:"";position:absolute;top:12px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;border:1px solid var(--stone);background:var(--bg);z-index:1}
 .tag p{margin:0;font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:22px;line-height:1.15;letter-spacing:-.3px}
 .tag span{display:block;margin-top:12px;font-size:13px;color:#4F5B54}
 
-/* What we make */
-.make{border-top:1px solid var(--line);padding-top:64px;padding-bottom:88px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:48px}
-.make h2,.band h2{margin:0;font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp(30px,3.4vw,40px);line-height:1.1;letter-spacing:-1px}
-.make-list{list-style:none;margin:0;padding:0}
-.make-list li{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:24px;padding:24px 0;border-bottom:1px solid var(--line)}
-.make-list li:first-child{padding-top:8px}
-.make-list h3{margin:0;font-size:18px;font-weight:500}
-.make-list p{margin:0;color:var(--muted)}
+/* What we make: three gift tags hanging from one length of twine */
+.make{border-top:1px solid var(--line);padding-top:80px;padding-bottom:96px}
+.make h2,.band h2{margin:0;font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp(30px,3.4vw,40px);line-height:1.1;letter-spacing:-.02em}
+.tags{position:relative;margin-top:40px}
+.twine{position:absolute;left:0;top:0;width:100%;height:40px;fill:none;stroke:var(--twine);stroke-width:1.5}
+.make-list{list-style:none;margin:0;padding:40px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;align-items:start}
+/* --ty is where the twine crosses each tag's centre (from the path), so each string ends on it */
+.make-list li{--m:0px;--ty:13px;--r:-3deg;position:relative;isolation:isolate;margin-top:var(--m);padding:56px 28px 32px;transform:rotate(var(--r));transform-origin:50% 24px;filter:drop-shadow(0 1px 1px var(--lift)) drop-shadow(0 12px 20px var(--lift))}
+.make-list li:nth-child(2){--m:24px;--ty:20px;--r:2deg}
+.make-list li:nth-child(3){--m:8px;--ty:13px;--r:-1.5deg}
+.make-list li::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 50% 24px,transparent 6px,var(--line) 6.5px 7.5px,var(--card) 8px);clip-path:polygon(28px 0,calc(100% - 28px) 0,100% 28px,100% 100%,0 100%,0 28px)}
+.make-list li::after{content:"";position:absolute;left:50%;bottom:calc(100% - 24px);width:1.5px;margin-left:-.75px;height:calc(64px + var(--m) - var(--ty));background:var(--twine)}
+.make-list .num{display:block;margin-bottom:12px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.make-list h3{margin:0;font-family:'Fraunces',Georgia,serif;font-size:26px;line-height:1.15;font-weight:400;letter-spacing:-.01em}
+.make-list p{margin:12px 0 0;color:var(--muted)}
 
 /* Review call-to-action */
 .review-cta{display:flex;align-items:center;justify-content:space-between;gap:32px;padding-bottom:88px}
-.review-cta h2{margin:0;font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp(30px,3.4vw,40px);line-height:1.1;letter-spacing:-1px}
+.review-cta h2{margin:0;font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp(30px,3.4vw,40px);line-height:1.1;letter-spacing:-.02em}
 .review-cta p{margin:12px 0 0;color:var(--muted);max-width:34em}
 .btn-outline{background:transparent;color:var(--text);border:1px solid var(--text);flex:none}
 .btn-outline:hover{background:var(--text);color:var(--bg)}
@@ -81,6 +101,15 @@ h1{margin:0;font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp
 .form-card iframe{display:block;border:0;width:100%}
 .form-note{margin:16px 0 0;font-size:14px;color:var(--muted)}
 
+/* Short confirmation pages (thanks, welcome) */
+.center{flex:1;display:flex;align-items:center}
+.note{padding-top:64px;padding-bottom:96px}
+.note>div{max-width:640px}
+.note h1{max-width:none}
+.note .btn{margin-top:32px}
+.note .coupon{margin-top:40px;max-width:440px}
+.coupon-note{margin:0;font-size:15px;color:var(--muted)}
+
 /* Corporate band */
 .band{background:var(--band);color:var(--band-text)}
 .band .container{display:flex;align-items:center;justify-content:space-between;gap:32px;padding-top:56px;padding-bottom:56px}
@@ -93,23 +122,33 @@ footer{margin-top:auto}
 footer .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;padding-top:28px;padding-bottom:28px;font-size:14px;color:var(--muted)}
 footer a{color:var(--muted)}
 
+/* The bow string and coupon twine are sized for the wide layout, so hide them where it shrinks */
+@media (max-width:1180px){.tag::after,.coupon-twine{display:none}}
+
 /* Narrow screens */
 @media (max-width:860px){
   .hero{grid-template-columns:1fr;gap:40px;padding-top:24px;padding-bottom:64px}
   .photo{justify-self:center;max-width:520px}
   .photo img{aspect-ratio:4/3.4;object-position:50% 62%}
-  .tag{left:auto;right:16px;bottom:-24px;width:160px;padding:28px 16px 16px}
+  .tag{left:auto;right:16px;bottom:72px;width:160px;padding:28px 16px 16px}
   .tag p{font-size:19px}
-  .make{grid-template-columns:1fr;gap:24px;padding-top:48px;padding-bottom:64px}
-  .make-list li{grid-template-columns:1fr;gap:4px}
+  .make{padding-top:56px;padding-bottom:72px}
+  .tags{margin-top:24px}
+  .twine,.make-list li::after{display:none}
+  .make-list{grid-template-columns:1fr;gap:24px;padding-top:0}
+  .make-list li,.make-list li:nth-child(2),.make-list li:nth-child(3){--m:0px;padding:48px 24px 28px}
+  .make-list li:nth-child(2){--r:1deg}.make-list li:nth-child(1){--r:-1deg}.make-list li:nth-child(3){--r:-.5deg}
   .band .container{flex-direction:column;align-items:flex-start;padding-top:44px;padding-bottom:44px}
   .review-cta{flex-direction:column;align-items:flex-start;gap:20px;padding-bottom:64px}
   .form-card{padding:20px}
 }
 @media (max-width:420px){
   .top-link{display:none}
-  h1{letter-spacing:-1.2px}
-  .signup{padding:20px}
+  .coupon{padding:24px 20px 20px 56px}
+  .coupon::before{background:radial-gradient(circle at 26px 50%,transparent 6px,var(--line) 6.5px 7.5px,var(--card) 8px);clip-path:polygon(30px 0,100% 0,100% 100%,30px 100%,0 calc(100% - 30px),0 30px)}
+  .perf{margin:16px -20px 4px -56px}
+  .offer-num{font-size:60px}
+  .signup .btn{width:100%}
 }
 
 /* One load-in moment: text rises, then the tag settles into place (one easing curve, no overshoot) */

@@ -24,37 +24,45 @@
   <section class="container hero">
     <div>
       <p class="status rise">You scanned the tag on your basket</p>
-      <h1 class="rise d1">Someone thought of you.</h1>
+      <h1 class="rise d1">Someone thought of you</h1>
       <p class="lead rise d2">Your basket was put together and delivered by Just Because Baskets, two students in Richmond Hill who do the shopping and the arranging so people can show up for each other. Check the card inside to see who it’s from.</p>
 
-      <form class="signup rise d3" action="https://app.kit.com/forms/10201789/subscriptions" method="post">
-        <h2 class="signup-title">Want to send one to your person?</h2>
-        <p class="signup-lead">Our online shop opens soon. Leave your email and we’ll tell you the day you can order, plus holiday deadlines.</p>
+      <form class="signup coupon rise d3" action="https://stats.sender.net/forms/dL9N3w/view" method="get" data-sender-form="dL9N3w">
+        <svg class="coupon-twine" viewBox="0 0 92 96" aria-hidden="true"><path d="M90 48C70 44 50 20 30 8 18 1 6 2 2 6"/><path d="M90 48C72 54 54 76 34 88 22 95 10 95 4 90"/></svg>
+        <h2 class="offer"><span class="offer-num">15%</span><span class="offer-text">off your first order</span></h2>
+        <hr class="perf">
+        <p class="signup-lead">Want to send one to your person? Join the waitlist and we’ll email you the code the day our online shop opens.</p>
         <div class="signup-row">
           <label class="sr-only" for="email">Email address</label>
-          <input id="email" type="email" name="email_address" placeholder="you@example.com" autocomplete="email" required>
-          <button class="btn" type="submit">Count me in</button>
+          <input id="email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+          <button class="btn" type="submit">Join the waitlist</button>
         </div>
-        <p class="consent">Emails come from Just Because Baskets. Unsubscribe anytime, no hard feelings.</p>
+        <label class="check"><input type="checkbox" required> <span>Yes, add me to the waitlist. I’d like a thank-you email now and my 15% code when the shop opens.</span></label>
+        <p class="form-error" role="alert" hidden>That didn’t go through. Please try again, or email us at hello@justbecausebaskets.ca.</p>
+        <p class="consent">One code per person. Emails come from Just Because Baskets. Unsubscribe anytime, no hard feelings.</p>
       </form>
     </div>
 
     <figure class="photo">
-      <img src="/assets/basket.jpg" width="1000" height="1177" alt="A Just Because Baskets gift basket wrapped in cellophane with a gold ribbon: a grey throw, a candle, olive oil, fig jam, chocolates and pretzels in a black and gold tin.">
+      <img src="/assets/basket.jpg" width="1000" height="1177" alt="One of our corporate client-appreciation baskets, wrapped in cellophane with a gold ribbon: a grey throw, a candle, olive oil, fig jam, chocolates and pretzels in a black and gold tin.">
       <div class="tag" aria-hidden="true">
         <p>No reason needed.</p>
         <span>Hand-delivered across the GTA.</span>
       </div>
+      <figcaption>Shown: one of our corporate client-appreciation baskets</figcaption>
     </figure>
   </section>
 
   <section class="container make" aria-labelledby="make-title">
-    <h2 id="make-title">Liked it? We make more.</h2>
-    <ul class="make-list">
-      <li><h3>Premade baskets</h3><p>Ready-to-go baskets for birthdays, thank-yous and no reason at all.</p></li>
-      <li><h3>Custom builds</h3><p>Tell us about your person and your budget, and we’ll build a basket around them.</p></li>
-      <li><h3>Corporate &amp; client gifts</h3><p>Want to thank your own clients or team like this? Email us and we’ll send options.</p></li>
-    </ul>
+    <h2 id="make-title">Liked it? We make more</h2>
+    <div class="tags">
+      <svg class="twine" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4Q50 36 100 4" vector-effect="non-scaling-stroke"/></svg>
+      <ul class="make-list">
+      <li><span class="num">No. 1</span><h3>Premade baskets</h3><p>Ready-to-go baskets for birthdays, thank-yous and no reason at all.</p></li>
+      <li><span class="num">No. 2</span><h3>Custom builds</h3><p>Tell us about your person and your budget, and we’ll build a basket around them.</p></li>
+      <li><span class="num">No. 3</span><h3>Corporate &amp; client gifts</h3><p>Want to thank your own clients or team like this? Email us and we’ll send options.</p></li>
+      </ul>
+    </div>
   </section>
 
   <section class="container review-cta" aria-labelledby="review-title">
@@ -82,5 +90,6 @@
     <a href="mailto:hello@justbecausebaskets.ca">hello@justbecausebaskets.ca</a>
   </div>
 </footer>
+<script src="/assets/signup.js" defer></script>
 </body>
 </html>
