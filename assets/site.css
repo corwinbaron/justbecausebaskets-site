@@ -43,6 +43,7 @@ h1{margin:0;font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp
 .perf{border:0;border-top:1.5px dashed var(--line);margin:20px -28px 4px -68px}
 .signup{margin-top:40px;max-width:520px;display:flex;flex-direction:column;gap:12px}
 .signup-lead{margin:0;font-size:15px;color:var(--muted)}
+.signup > .btn{align-self:flex-start}
 .signup-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
 .signup input[type=email]{flex:1 1 220px;min-height:46px;padding:0 16px;font:inherit;font-size:16px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;transition:border-color .15s ease}
 .signup input[type=email]:hover{border-color:var(--muted)}
@@ -123,7 +124,13 @@ footer .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:
 footer a{color:var(--muted)}
 
 /* The bow string and coupon twine are sized for the wide layout, so hide them where it shrinks */
-@media (max-width:1180px){.tag::after,.coupon-twine{display:none}}
+@media (max-width:1180px){
+  .tag::after,.coupon-twine{display:none}
+  /* without the twine the hole reads as a radio button next to the email field, so drop it */
+  .coupon{padding-left:44px}
+  .perf{margin-left:-44px}
+  .coupon::before{background:var(--card)}
+}
 
 /* Narrow screens */
 @media (max-width:860px){
@@ -144,9 +151,9 @@ footer a{color:var(--muted)}
 }
 @media (max-width:420px){
   .top-link{display:none}
-  .coupon{padding:24px 20px 20px 56px}
-  .coupon::before{background:radial-gradient(circle at 26px 50%,transparent 6px,var(--line) 6.5px 7.5px,var(--card) 8px);clip-path:polygon(30px 0,100% 0,100% 100%,30px 100%,0 calc(100% - 30px),0 30px)}
-  .perf{margin:16px -20px 4px -56px}
+  .coupon{padding:24px 20px 20px 34px}
+  .coupon::before{clip-path:polygon(30px 0,100% 0,100% 100%,30px 100%,0 calc(100% - 30px),0 30px)}
+  .perf{margin:16px -20px 4px -34px}
   .offer-num{font-size:60px}
   .signup .btn{width:100%}
 }
