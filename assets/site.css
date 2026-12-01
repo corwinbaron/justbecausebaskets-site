@@ -50,8 +50,7 @@ h1{margin:0;font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp
 .signup input[type=email]::placeholder{color:var(--muted);opacity:.8}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;font:inherit;font-size:16px;font-weight:500;color:#F5F3EE;background:#33463A;border:0;border-radius:8px;cursor:pointer;text-decoration:none;transition:background-color .15s ease}
 .btn:hover{background:#1E2320}
-@media (prefers-color-scheme: dark){.photo img{filter:brightness(.86) saturate(.95)}}
-@media (prefers-color-scheme: dark){.btn{background:#B7C2B0;color:#1E2320}.btn:hover{background:#F5F3EE}}
+@media (prefers-color-scheme: dark){.photo img{filter:brightness(.86) saturate(.95)}.btn{background:#B7C2B0;color:#1E2320}.btn:hover{background:#F5F3EE}}
 .check{display:flex;align-items:flex-start;gap:8px;margin:4px 0 0;font-size:14px;line-height:1.45;color:var(--text);cursor:pointer}
 .check input{flex:none;width:18px;height:18px;margin:1px 0 0;accent-color:var(--accent)}
 .photo figcaption{margin-top:12px;font-size:13px;color:var(--muted)}
@@ -70,7 +69,7 @@ h1{margin:0;font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp
 
 /* What we make: three gift tags hanging from one length of twine */
 .make{border-top:1px solid var(--line);padding-top:80px;padding-bottom:96px}
-.make h2,.band h2{margin:0;font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp(30px,3.4vw,40px);line-height:1.1;letter-spacing:-.02em}
+.make h2,.review-cta h2,.band h2{margin:0;font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp(30px,3.4vw,40px);line-height:1.1;letter-spacing:-.02em}
 .tags{position:relative;margin-top:40px}
 .twine{position:absolute;left:0;top:0;width:100%;height:40px;fill:none;stroke:var(--twine);stroke-width:1.5}
 .make-list{list-style:none;margin:0;padding:40px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;align-items:start}
@@ -86,11 +85,9 @@ h1{margin:0;font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp
 
 /* Review call-to-action */
 .review-cta{display:flex;align-items:center;justify-content:space-between;gap:32px;padding-bottom:88px}
-.review-cta h2{margin:0;font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp(30px,3.4vw,40px);line-height:1.1;letter-spacing:-.02em}
 .review-cta p{margin:12px 0 0;color:var(--muted);max-width:34em}
 .btn-outline{background:transparent;color:var(--text);border:1px solid var(--text);flex:none}
 .btn-outline:hover{background:var(--text);color:var(--bg)}
-@media (prefers-color-scheme: dark){.btn-outline{background:transparent;color:var(--text)}.btn-outline:hover{background:var(--text);color:var(--bg)}}
 
 /* Reviews page */
 .page-head{padding-top:40px;padding-bottom:8px;max-width:720px}
@@ -135,7 +132,7 @@ footer a{color:var(--muted)}
 /* Narrow screens */
 @media (max-width:860px){
   .hero{grid-template-columns:1fr;gap:40px;padding-top:24px;padding-bottom:64px}
-  .photo{justify-self:center;max-width:520px}
+  .photo{justify-self:center}
   .photo img{aspect-ratio:4/3.4;object-position:50% 62%}
   .tag{left:auto;right:16px;bottom:72px;width:160px;padding:28px 16px 16px}
   .tag p{font-size:19px}
